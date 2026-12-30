@@ -40,16 +40,30 @@ if REPO_URL:
 else:
     RAIZ_CODIGO = CODIGO_EN_DRIVE
 sys.path.insert(0, RAIZ_CODIGO)
-!pip -q install pycocotools thop kagglehub
+!pip -q install pycocotools thop "kagglehub>=0.4.1"
 
 SALIDA = "/content/drive/MyDrive/osos_squeezenet"
 os.makedirs(SALIDA, exist_ok=True)
 '''
 
 DESCARGA = '''
-# Dataset de la tesis de M. Vallejos desde Kaggle.
-# kagglehub pide iniciar sesion la primera vez: en Colab, agregar los secretos KAGGLE_USERNAME y KAGGLE_KEY
-# (icono de la llave a la izquierda) o subir kaggle.json. El dataset se descarga, NO se entrena en Kaggle.
+# Dataset de la tesis de M. Vallejos desde Kaggle (solo descarga; todo se entrena en Google Colab Pro).
+# Lee automaticamente los secretos de Colab (icono de la llave a la izquierda):
+#   - Recomendado (Generate New Token): secreto KAGGLE_API_TOKEN
+#   - Clasico (Legacy kaggle.json):     secretos KAGGLE_USERNAME y KAGGLE_KEY
+import os
+try:
+    from google.colab import userdata
+    for nombre_sec in ("KGAT_7eda2eb60f43cdea55f5cfbbf81f8d46", "KAGGLE_USERNAME", "KAGGLE_KEY"):
+        try:
+            val = userdata.get(nombre_sec)
+            if val:
+                os.environ[nombre_sec] = val
+        except Exception:
+            pass
+except ImportError:
+    pass
+
 import kagglehub
 from osos.dataset import encontrar_raiz
 ruta_kaggle = kagglehub.dataset_download("josemartinvallejos/deteccionoso")
