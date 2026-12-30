@@ -54,7 +54,7 @@ DESCARGA = '''
 import os
 try:
     from google.colab import userdata
-    for nombre_sec in ("KGAT_7eda2eb60f43cdea55f5cfbbf81f8d46", "KAGGLE_USERNAME", "KAGGLE_KEY"):
+    for nombre_sec in ("KAGGLE_API_TOKEN", "KAGGLE_USERNAME", "KAGGLE_KEY"):
         try:
             val = userdata.get(nombre_sec)
             if val:
@@ -189,6 +189,8 @@ costo.to_csv(f"{SALIDA}/costo_modelos.csv", index=False)
 EXPERIMENTO = "E1"          # "E1", "E2" o "E3"
 SEMILLAS = [0, 1]
 LOTE = 64                   # tesis: 64. Si sale "CUDA out of memory", usar 32.
+CACHEAR = False             # False para T4 estandar (12.7 GB RAM). True solo con High-RAM y TRABAJADORES = 0.
+TRABAJADORES = 2
 PLAN = {"E1": [("completo", 640)], "E2": [("lite", 640)], "E3": [("completo", 416), ("lite", 416)]}[EXPERIMENTO]
 '''),
     md("## 3. Entrenar, elegir umbral en validacion y evaluar en prueba"),
@@ -206,7 +208,8 @@ fuentes_test = nombres_por_fuente(RAIZ, "test", reg["test"])
 
 def correr(variante, tam, semilla, fraccion=1.0):
     cfg = ConfigDeteccion(raiz_dataset=RAIZ, carpeta_salida=SALIDA, variante=variante, tam_entrada=tam,
-                          semilla=semilla, lote=LOTE, anclas=[tuple(a) for a in anclas_json[str(tam)]],
+                          semilla=semilla, lote=LOTE, cachear_imagenes=CACHEAR, trabajadores=TRABAJADORES,
+                          anclas=[tuple(a) for a in anclas_json[str(tam)]],
                           fraccion_entrenamiento=fraccion)
     train = D.subconjunto_estratificado(reg["train"], fraccion, semilla=0)
     print(f"== {cfg.nombre_corrida()}: {len(train)} fotos de entrenamiento")

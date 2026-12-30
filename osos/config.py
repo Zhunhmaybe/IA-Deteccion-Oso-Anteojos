@@ -31,9 +31,9 @@ class ConfigDeteccion:
     epocas_calentamiento: int = 3
     semilla: int = 0                    # [tesis] semillas 0 y 1
     usar_amp: bool = True               # precision mixta FP16 (ahorra unidades de computo)
-    trabajadores: int = 4
+    trabajadores: int = 2
     fraccion_entrenamiento: float = 1.0 # E5: 0.25, 0.5, 1.0
-    cachear_imagenes: bool = True       # guarda en RAM las fotos ya redimensionadas (aprox. 3.3 GB a 640 px)
+    cachear_imagenes: bool = False      # en False evita que fork duplique ~3.3 GB por worker en Colab T4 (12.7 GB RAM)
 
     # Asignacion de anclas y perdida
     iou_positivo: float = 0.5
