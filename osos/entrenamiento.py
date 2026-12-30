@@ -194,7 +194,7 @@ def entrenar(cfg, registros_train, registros_val, anclas, evaluar_fn=None, cada_
         modelo.load_state_dict(ck["modelo"]); opt.load_state_dict(ck["opt"])
         sched.load_state_dict(ck["sched"]); escalador.load_state_dict(ck["escalador"])
         inicio, mejor, historial = ck["epoca"] + 1, ck["mejor"], ck["historial"]
-        torch.set_rng_state(ck["rng_cpu"])
+        torch.set_rng_state(ck["rng_cpu"].detach().cpu().to(torch.uint8))
         registro(f"Continuando desde la epoca {inicio}")
 
     for epoca in range(inicio, cfg.epocas):
