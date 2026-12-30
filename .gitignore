@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Herramientas de prueba y lint
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+
+# Secretos y credenciales
+.env
+kaggle.json
+
+# Datasets y archivos grandes (se descargan en Colab / Drive)
+deteccionoso/
+andean_bearid/
+datos_reid/
+datos_2clases/
+*.zip
+*.tar.gz
+
+# Pesos, checkpoints y salidas locales
+*.pt
+*.pth
+*.keras
+*.h5
+*.onnx
+runs/
+checkpoints/
+salidas/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

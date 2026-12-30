@@ -1,0 +1,6 @@
+# Google Colab ya trae torch, torchvision, opencv-python, numpy, scikit-learn, matplotlib, psutil y pandas.
+# Solo hay que instalar lo siguiente:
+pycocotools>=2.0.7
+thop>=0.1.1.post2209072238
+kagglehub>=0.3
+ultralytics==8.4.138   # solo para el Notebook 3 (E4): misma version que uso la tesis
