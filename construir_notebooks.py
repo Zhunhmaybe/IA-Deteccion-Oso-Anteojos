@@ -294,9 +294,16 @@ Se puede ejecutar en Colab **sin GPU** (Entorno de ejecucion > CPU) o, mejor, en
 import json, glob, torch, pandas as pd, numpy as np
 # Pesos de YOLO26n publicados por Vallejos (no hay que entrenarlo de nuevo)
 ruta_yolo = kagglehub.dataset_download("josemartinvallejos/yolodeteccionoso")
-candidatos = [p for p in glob.glob(f"{ruta_yolo}/**/*.pt", recursive=True) if "26n" in p.lower() or "yolo26n" in p.lower()]
-print("\\n".join(candidatos))
-PESOS_YOLO = candidatos[0]      # revisar que sea la semilla 0 (el modelo elegido en la tesis)
+todos_pt = sorted(glob.glob(f"{ruta_yolo}/**/*.pt", recursive=True))
+candidatos = [p for p in todos_pt if "26n" in p.lower() or "yolo26n" in p.lower()]
+if not candidatos:
+    print("No hay archivos con '26n' en el nombre. Todos los .pt encontrados:")
+    print("\\n".join(todos_pt) if todos_pt else "(ningun .pt; archivos encontrados:)")
+    if not todos_pt:
+        print("\\n".join(sorted(glob.glob(f"{ruta_yolo}/**/*", recursive=True))[:40]))
+    candidatos = todos_pt
+print("Candidatos:\\n" + "\\n".join(candidatos))
+PESOS_YOLO = candidatos[0] if candidatos else None      # revisar que sea la semilla 0 (el modelo elegido en la tesis)
 '''),
     code('''
 from osos import dataset as D
