@@ -540,6 +540,7 @@ from osos.reid import fusionar_distancias, evaluar_matriz_distancias
 from osos.reid import benchmark_busqueda_galeria
 r5 = pd.DataFrame(benchmark_busqueda_galeria(tamanos=(100, 1000, 10000, 100000), dim=128))
 display(r5.round(3))
+os.makedirs(f"{SALIDA}/reid", exist_ok=True)
 r5.to_csv(f"{SALIDA}/reid/R5_escalabilidad_galeria.csv", index=False)
 '''),
 ])
